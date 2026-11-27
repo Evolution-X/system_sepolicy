@@ -41,3 +41,5 @@ until_board_api(202704, `
     attribute hal_timestamp_client;
     attribute hal_timestamp_server;
 ')
+# Core domains allowed to read pstore files
+attribute pstorefs_reader;
