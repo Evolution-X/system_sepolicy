@@ -285,6 +285,9 @@ allow vold vendor_data_file:dir create_dir_perms;
 # for secdiscard
 allow vold system_data_file:file read;
 
+# Read app IDs to fix the owners of files left over from sdcardfs
+allow vold packages_list_file:file r_file_perms;
+
 # Set scheduling policy of kernel processes
 allow vold kernel:process setsched;
 
