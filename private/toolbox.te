@@ -11,6 +11,11 @@ allow toolbox virtualizationservice_data_file:file { getattr unlink };
 # will delete them when it starts. See b/235338094#comment39
 dontaudit toolbox virtualizationservice_data_file:dir setattr;
 
+# rm -rf the leftover spoofing data in /data/adb from init.rc
+allow toolbox adb_data_file:dir { rmdir rw_dir_perms };
+allow toolbox adb_data_file:file { getattr unlink };
+allow toolbox adb_data_file:lnk_file { getattr unlink };
+
 # /dev/__null__ created by init prior to policy load,
 # open fd inherited by fsck.
 allow toolbox tmpfs:chr_file { read write ioctl };
